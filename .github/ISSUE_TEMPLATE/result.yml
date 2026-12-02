@@ -1,0 +1,33 @@
+name: Benchmark result
+description: Send the result file that `uv run bench` wrote.
+title: "Result: <GPU name>"
+labels: ["result"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for running the benchmark. Paste the content of `bench-result-<gpu>-<date>.json` below.
+        The file holds the GPU name, driver, llama.cpp build and the measurements. It has no host name,
+        user name, IP address or file path; please check that before you send it.
+  - type: textarea
+    id: result
+    attributes:
+      label: Result file
+      description: The whole JSON file, as printed at the end of the run.
+      render: json
+    validations:
+      required: true
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: Name me on the results page by my GitHub handle.
+          required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. Anything unusual, e.g. a second GPU in the machine, a desktop running on the GPU, WSL2.
+    validations:
+      required: false

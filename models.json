@@ -1,0 +1,61 @@
+{
+ "_note": "need_mib: GPU memory the loaded model itself takes (memory in use after loading minus before), ctx 32768, KV q8_0, llama.cpp b12774; the highest value measured on cards with their own VRAM (RTX 4090, RTX 4080, TITAN RTX, RTX 2060 SUPER) on 2026-12-02.",
+ "models": [
+  {
+   "model": "Qwen3.6-35B-A3B",
+   "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+   "role": "agent",
+   "candidates": [
+    {
+     "file": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+     "size_bytes": 22134528992,
+     "sha256": "ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61",
+     "need_mib": 21531,
+     "bits": 4.5
+    },
+    {
+     "file": "Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+     "size_bytes": 17730509792,
+     "sha256": "649d7508507b84638732c4f52c24c8b15843c6dca2f3ff793ae07c14a67ebbb3",
+     "need_mib": 17572,
+     "bits": 4.25
+    },
+    {
+     "file": "Qwen3.6-35B-A3B-UD-IQ3_S.gguf",
+     "size_bytes": 13676723168,
+     "sha256": "66a3ca888ce13482b40c333db2432c0ebde3a7b13754fc29f0c6f5e89703ec66",
+     "need_mib": 13659,
+     "bits": 3.4
+    }
+   ]
+  },
+  {
+   "model": "Qwen3.8-27B",
+   "repo": "unsloth/Qwen3.8-27B-GGUF",
+   "role": "agent",
+   "candidates": [
+    {
+     "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+     "size_bytes": 16564259744,
+     "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529",
+     "need_mib": 17172,
+     "bits": 4.5
+    }
+   ]
+  },
+  {
+   "model": "Qwen3.5-9B",
+   "repo": "unsloth/Qwen3.5-9B-GGUF",
+   "role": "reference",
+   "candidates": [
+    {
+     "file": "Qwen3.5-9B-Q4_K_M.gguf",
+     "size_bytes": 5680522464,
+     "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+     "need_mib": 6274,
+     "bits": 4.5
+    }
+   ]
+  }
+ ]
+}

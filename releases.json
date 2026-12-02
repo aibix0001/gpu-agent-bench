@@ -1,0 +1,73 @@
+{
+ "release": "v1.1.0",
+ "tag": "b12774",
+ "assets": {
+  "linux-x64": [
+   {
+    "backend": "cuda-13",
+    "min_driver": "580.65",
+    "files": [
+     {
+      "name": "llama-b12774-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "15ffe2e6ab20d9383d22ce96e1376a05966b343c3b23e8b4294a602318b5274f"
+     },
+     {
+      "name": "cudart-llama-b12774-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/cudart-llama-b12774-bin-ubuntu-cuda-13.5-x64.tar.gz",
+      "sha256": "bf83f2f5c3a0885fd99b3910cf69997d62976fd6b81b9a8e1230d6f698306bf5"
+     }
+    ],
+    "min_compute_cap": 8.0
+   },
+   {
+    "backend": "cuda-12.8",
+    "min_driver": "570.26",
+    "files": [
+     {
+      "name": "llama-b12774-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "sha256": "0b21de91989e04e7cca05a320b1c075046ce427b59256ba51038df61e52bd5fe"
+     },
+     {
+      "name": "cudart-llama-b12774-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/cudart-llama-b12774-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "sha256": "b8fd3ce0bf1a3f437bcd2b2df81e635828d58f3c9f0606faddbe813d56589590"
+     }
+    ]
+   }
+  ],
+  "linux-arm64": [
+   {
+    "backend": "cuda-13",
+    "min_driver": "580.65",
+    "files": [
+     {
+      "name": "llama-b12774-bin-ubuntu-cuda-13.5-arm64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-ubuntu-cuda-13.5-arm64.tar.gz",
+      "sha256": "3f654b5d2043a6706af30a506fe732dd8a13e01dcb006a0ba54bf767df7fcca9"
+     },
+     {
+      "name": "cudart-llama-b12774-bin-ubuntu-cuda-13.5-arm64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/cudart-llama-b12774-bin-ubuntu-cuda-13.5-arm64.tar.gz",
+      "sha256": "1037bcd9fafa31d1d348cba306af4150da2fdb642fe2535c776a1e89bfac744e"
+     }
+    ],
+    "min_compute_cap": 8.0
+   }
+  ],
+  "macos-arm64": [
+   {
+    "backend": "metal",
+    "min_driver": null,
+    "files": [
+     {
+      "name": "llama-b12774-bin-macos-arm64.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-macos-arm64.tar.gz",
+      "sha256": "70311c4751ed3221e63f47769327dd088d7400f76dcfb81c66ec843db165814d"
+     }
+    ]
+   }
+  ]
+ }
+}
