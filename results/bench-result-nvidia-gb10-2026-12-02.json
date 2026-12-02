@@ -1,0 +1,274 @@
+{
+ "kit_version": "1.0.0",
+ "gpu": "NVIDIA GB10",
+ "vram_total_mib": 124608,
+ "driver": "580.178.04",
+ "backend": "cuda-13",
+ "llama_cpp": "b12774",
+ "runs": [
+  {
+   "model": "Qwen3.6-35B-A3B",
+   "file": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+   "sha256": "ac0e2c1189e055faa36eff361580e79c5bd6f8e76bffb4ce547f167d53e31a61",
+   "fits": true,
+   "vram_used_before_mib": 12706,
+   "vram_used_mib": 35623,
+   "load_s": 20.3,
+   "checks": {
+    "model is listed": {
+     "ok": true,
+     "detail": "1 model(s): m"
+    },
+    "chat": {
+     "ok": true,
+     "detail": "answer='ready' finish_reason=stop"
+    },
+    "streaming with usage": {
+     "ok": true,
+     "detail": "14 text deltas, completion_tokens=15"
+    },
+    "model thinks by default": {
+     "ok": true,
+     "detail": "reasoning arrives as: field 'reasoning_content'"
+    },
+    "thinking off": {
+     "ok": true,
+     "detail": "HARNESS_THINKING=chat_template_kwargs: reasoning=0 chars, answer='391', finish_reason=stop"
+    },
+    "tool call": {
+     "ok": true,
+     "detail": "get_weather({'city': 'Vienna'}) finish_reason=tool_calls"
+    },
+    "tool call (streaming)": {
+     "ok": true,
+     "detail": "get_weather({'city': 'Vienna'}) finish_reason=tool_calls"
+    },
+    "tool result round trip": {
+     "ok": true,
+     "detail": "answer='The weather in Vienna is currently sunny with a temperature '"
+    },
+    "context of 12000 tokens": {
+     "ok": true,
+     "detail": "prompt_tokens=12036, answer='4711'"
+    },
+    "speed": {
+     "ok": true,
+     "detail": "64 tokens/s"
+    },
+    "tool call (thinking on)": {
+     "ok": true,
+     "detail": "get_weather({\"city\":\"Vienna\"})"
+    },
+    "context of 28000 tokens": {
+     "ok": true,
+     "detail": "prompt_tokens=28036, answer='4711'"
+    }
+   },
+   "checks_failed": [],
+   "decode_tps": 66.54,
+   "decode_runs": [
+    {
+     "ttft": 0.113,
+     "tokens": 381,
+     "seconds": 5.817,
+     "decode_tps": 66.62,
+     "prompt_tokens": 36
+    },
+    {
+     "ttft": 0.1094,
+     "tokens": 364,
+     "seconds": 5.565,
+     "decode_tps": 66.54,
+     "prompt_tokens": 35
+    },
+    {
+     "ttft": 0.1086,
+     "tokens": 351,
+     "seconds": 5.379,
+     "decode_tps": 66.41,
+     "prompt_tokens": 34
+    }
+   ],
+   "ttft_ms": 109,
+   "prefill_tps": 2675,
+   "parallel_tps": 142.9
+  },
+  {
+   "model": "Qwen3.8-27B",
+   "file": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+   "sha256": "1bce504dfecd84153666928a41d8a66706f0158d3a317bc5196b72819d7dc529",
+   "fits": true,
+   "vram_used_before_mib": 13015,
+   "vram_used_mib": 31138,
+   "load_s": 15.6,
+   "checks": {
+    "model is listed": {
+     "ok": true,
+     "detail": "1 model(s): m"
+    },
+    "chat": {
+     "ok": true,
+     "detail": "answer='ready' finish_reason=stop"
+    },
+    "streaming with usage": {
+     "ok": true,
+     "detail": "13 text deltas, completion_tokens=14"
+    },
+    "model thinks by default": {
+     "ok": true,
+     "detail": "reasoning arrives as: field 'reasoning_content'"
+    },
+    "thinking off": {
+     "ok": true,
+     "detail": "HARNESS_THINKING=chat_template_kwargs: reasoning=0 chars, answer='391', finish_reason=stop"
+    },
+    "tool call": {
+     "ok": true,
+     "detail": "get_weather({'city': 'Vienna'}) finish_reason=tool_calls"
+    },
+    "tool call (streaming)": {
+     "ok": true,
+     "detail": "get_weather({'city': 'Vienna'}) finish_reason=tool_calls"
+    },
+    "tool result round trip": {
+     "ok": true,
+     "detail": "answer='The weather in Vienna is currently **sunny** with a temperat'"
+    },
+    "context of 12000 tokens": {
+     "ok": true,
+     "detail": "prompt_tokens=12036, answer='4711'"
+    },
+    "speed": {
+     "ok": true,
+     "detail": "12 tokens/s"
+    },
+    "tool call (thinking on)": {
+     "ok": true,
+     "detail": "get_weather({\"city\":\"Vienna\"})"
+    },
+    "context of 28000 tokens": {
+     "ok": true,
+     "detail": "prompt_tokens=28036, answer='4711'"
+    }
+   },
+   "checks_failed": [],
+   "decode_tps": 12.61,
+   "decode_runs": [
+    {
+     "ttft": 0.2552,
+     "tokens": 390,
+     "seconds": 31.182,
+     "decode_tps": 12.58,
+     "prompt_tokens": 36
+    },
+    {
+     "ttft": 0.2545,
+     "tokens": 382,
+     "seconds": 30.457,
+     "decode_tps": 12.61,
+     "prompt_tokens": 35
+    },
+    {
+     "ttft": 0.2527,
+     "tokens": 397,
+     "seconds": 31.642,
+     "decode_tps": 12.62,
+     "prompt_tokens": 34
+    }
+   ],
+   "ttft_ms": 254,
+   "prefill_tps": 940,
+   "parallel_tps": 44.1
+  },
+  {
+   "model": "Qwen3.5-9B",
+   "file": "Qwen3.5-9B-Q4_K_M.gguf",
+   "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+   "fits": true,
+   "vram_used_before_mib": 12842,
+   "vram_used_mib": 19961,
+   "load_s": 1.5,
+   "checks": {
+    "model is listed": {
+     "ok": true,
+     "detail": "1 model(s): m"
+    },
+    "chat": {
+     "ok": true,
+     "detail": "answer='ready' finish_reason=stop"
+    },
+    "streaming with usage": {
+     "ok": true,
+     "detail": "14 text deltas, completion_tokens=15"
+    },
+    "model thinks by default": {
+     "ok": true,
+     "detail": "reasoning arrives as: field 'reasoning_content'"
+    },
+    "thinking off": {
+     "ok": true,
+     "detail": "HARNESS_THINKING=chat_template_kwargs: reasoning=0 chars, answer='391', finish_reason=stop"
+    },
+    "tool call": {
+     "ok": true,
+     "detail": "get_weather({'city': 'Vienna'}) finish_reason=tool_calls"
+    },
+    "tool call (streaming)": {
+     "ok": true,
+     "detail": "get_weather({'city': 'Vienna'}) finish_reason=tool_calls"
+    },
+    "tool result round trip": {
+     "ok": true,
+     "detail": "answer='The weather in Vienna is sunny with a temperature of 21.5 de'"
+    },
+    "context of 12000 tokens": {
+     "ok": true,
+     "detail": "prompt_tokens=12036, answer='4711'"
+    },
+    "speed": {
+     "ok": true,
+     "detail": "37 tokens/s"
+    },
+    "tool call (thinking on)": {
+     "ok": true,
+     "detail": "get_weather({\"city\":\"Vienna\"})"
+    },
+    "context of 28000 tokens": {
+     "ok": true,
+     "detail": "prompt_tokens=28036, answer='4711'"
+    }
+   },
+   "checks_failed": [],
+   "decode_tps": 37.99,
+   "decode_runs": [
+    {
+     "ttft": 0.0879,
+     "tokens": 376,
+     "seconds": 9.964,
+     "decode_tps": 37.97,
+     "prompt_tokens": 36
+    },
+    {
+     "ttft": 0.0896,
+     "tokens": 337,
+     "seconds": 8.933,
+     "decode_tps": 37.99,
+     "prompt_tokens": 35
+    },
+    {
+     "ttft": 0.0873,
+     "tokens": 386,
+     "seconds": 10.196,
+     "decode_tps": 38.09,
+     "prompt_tokens": 34
+    }
+   ],
+   "ttft_ms": 88,
+   "prefill_tps": 3013,
+   "parallel_tps": 133.6
+  }
+ ],
+ "source": "aibix",
+ "credit": null,
+ "gpu_label": "NVIDIA DGX Spark"
+}

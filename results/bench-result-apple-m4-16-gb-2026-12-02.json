@@ -1,0 +1,109 @@
+{
+ "kit_version": "1.0.0",
+ "gpu": "Apple M4 (16 GB)",
+ "vram_total_mib": 10922,
+ "driver": null,
+ "backend": "metal",
+ "llama_cpp": "b12774",
+ "runs": [
+  {
+   "model": "Qwen3.6-35B-A3B",
+   "fits": false,
+   "reason": "does not fit in 10922 MiB"
+  },
+  {
+   "model": "Qwen3.8-27B",
+   "fits": false,
+   "reason": "does not fit in 10922 MiB"
+  },
+  {
+   "model": "Qwen3.5-9B",
+   "file": "Qwen3.5-9B-Q4_K_M.gguf",
+   "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+   "fits": true,
+   "vram_used_before_mib": null,
+   "vram_used_mib": null,
+   "load_s": 1.0,
+   "checks": {
+    "model is listed": {
+     "ok": true,
+     "detail": "1 model(s): m"
+    },
+    "chat": {
+     "ok": true,
+     "detail": "answer='ready' finish_reason=stop"
+    },
+    "streaming with usage": {
+     "ok": true,
+     "detail": "14 text deltas, completion_tokens=15"
+    },
+    "model thinks by default": {
+     "ok": true,
+     "detail": "reasoning arrives as: field 'reasoning_content'"
+    },
+    "thinking off": {
+     "ok": true,
+     "detail": "HARNESS_THINKING=chat_template_kwargs: reasoning=0 chars, answer='391', finish_reason=stop"
+    },
+    "tool call": {
+     "ok": true,
+     "detail": "get_weather({'city': 'Vienna'}) finish_reason=tool_calls"
+    },
+    "tool call (streaming)": {
+     "ok": true,
+     "detail": "get_weather({'city': 'Vienna'}) finish_reason=tool_calls"
+    },
+    "tool result round trip": {
+     "ok": true,
+     "detail": "answer='The weather in Vienna is sunny with a temperature of 21.5 de'"
+    },
+    "context of 12000 tokens": {
+     "ok": true,
+     "detail": "prompt_tokens=12036, answer='4711'"
+    },
+    "speed": {
+     "ok": true,
+     "detail": "18 tokens/s"
+    },
+    "tool call (thinking on)": {
+     "ok": true,
+     "detail": "get_weather({\"city\":\"Vienna\"})"
+    },
+    "context of 28000 tokens": {
+     "ok": true,
+     "detail": "prompt_tokens=28036, answer='4711'"
+    }
+   },
+   "checks_failed": [],
+   "decode_tps": 17.99,
+   "decode_runs": [
+    {
+     "ttft": 0.2464,
+     "tokens": 355,
+     "seconds": 19.926,
+     "decode_tps": 17.99,
+     "prompt_tokens": 36
+    },
+    {
+     "ttft": 0.2507,
+     "tokens": 366,
+     "seconds": 20.54,
+     "decode_tps": 17.99,
+     "prompt_tokens": 35
+    },
+    {
+     "ttft": 0.2493,
+     "tokens": 362,
+     "seconds": 20.328,
+     "decode_tps": 17.98,
+     "prompt_tokens": 34
+    }
+   ],
+   "ttft_ms": 249,
+   "prefill_tps": 192,
+   "parallel_tps": 46.5
+  }
+ ],
+ "source": "aibix",
+ "credit": null
+}

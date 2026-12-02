@@ -2,4 +2,4 @@ __pycache__/
 *.pyc
 .venv/
 uv.lock.bak
-bench-result-*.json
+/bench-result-*.json
