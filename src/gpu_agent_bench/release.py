@@ -49,7 +49,7 @@ def pick_asset(gpu: GPU, releases: dict) -> Asset:
     options = releases["assets"][gpu.platform]
     for opt in options:
         if opt.get("min_compute_cap") and gpu.compute_cap is not None and gpu.compute_cap < opt["min_compute_cap"]:
-            continue  # the CUDA 13 build lacks compiled kernels for Turing and older (found on TITAN RTX, #42)
+            continue  # the CUDA 13 build lacks compiled kernels for Turing and older (found on TITAN RTX)
         if opt["min_driver"] is None or _version(gpu.driver) >= _version(opt["min_driver"]):
             return Asset(releases["tag"], opt["backend"], tuple(File(**f) for f in opt["files"]))
     raise DriverTooOld(gpu.driver, min(options, key=lambda o: _version(o["min_driver"]))["min_driver"])

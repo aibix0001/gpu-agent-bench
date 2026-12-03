@@ -1,5 +1,5 @@
 name: Benchmark result
-description: Send the result file that `uv run bench` wrote.
+description: Send the result file that `uv run bench` wrote. Results from kit 2.0.0 can include agent task values; this is optional.
 title: "Result: <GPU name>"
 labels: ["result"]
 body:

@@ -71,8 +71,14 @@ def vram_used_mib() -> int | None:
     return parse_nvidia_smi(csv_text, "linux")[0].vram_used_mib if csv_text else None
 
 
-def _last_line(log: Path) -> str:
+def _last_line(log: Path, oom: bool = False) -> str:
+    """The line that says why the server stopped. After an out-of-memory error llama.cpp prints a
+    stack trace, so there the last line that names the memory problem is the useful one."""
     lines = [ln.strip() for ln in log.read_text(errors="replace").splitlines() if ln.strip()]
+    if oom:
+        memory = [ln for ln in lines if any(m in ln.lower() for m in OOM_MARKERS)]
+        if memory:
+            return memory[-1][:300]
     errors = [ln for ln in lines if "error" in ln.lower() or "failed" in ln.lower()]
     return (errors or lines or ["(no output)"])[-1][:300]
 
@@ -106,7 +112,8 @@ class Server:
         while time.perf_counter() - t0 < self.timeout_s:
             if self.proc.poll() is not None:
                 text = self.log.read_text(errors="replace").lower()
-                raise StartFailed(_last_line(self.log), oom=any(m in text for m in OOM_MARKERS))
+                oom = any(m in text for m in OOM_MARKERS)
+                raise StartFailed(_last_line(self.log, oom), oom=oom)
             try:
                 if httpx.get(self.base_url + "/models", timeout=2, trust_env=False).status_code == 200:
                     return

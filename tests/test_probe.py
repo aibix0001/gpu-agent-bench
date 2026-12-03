@@ -123,7 +123,7 @@ def test_run_probe_keys():
     assert r["checks_failed"] == [] and len(r["decode_runs"]) == 3
 
 
-def test_prompts_unchanged():  # the four decode prompts are the ones of the harness probe (#39/#40)
+def test_prompts_unchanged():  # the four decode prompts are the ones of the harness probe
     src = (Path(__file__).parents[2] / "scripts/bench/probe.py")
     if not src.exists():  # outside the harness repo there is nothing to compare with
         return
