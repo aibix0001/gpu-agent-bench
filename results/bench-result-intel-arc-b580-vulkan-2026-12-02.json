@@ -1,0 +1,96 @@
+{
+ "kit_version": "1.0.0",
+ "gpu": "Intel Arc B580",
+ "vram_total_mib": 0,
+ "driver": null,
+ "backend": "manual",
+ "llama_cpp": "b12774-171527522",
+ "runs": [
+  {
+   "model": "Qwen3.5-9B",
+   "file": "Qwen3.5-9B-Q4_K_M.gguf",
+   "fits": true,
+   "checks": {
+    "model is listed": {
+     "ok": true,
+     "detail": "1 model(s): m"
+    },
+    "chat": {
+     "ok": true,
+     "detail": "answer='ready' finish_reason=stop"
+    },
+    "streaming with usage": {
+     "ok": true,
+     "detail": "14 text deltas, completion_tokens=15"
+    },
+    "model thinks by default": {
+     "ok": true,
+     "detail": "reasoning arrives as: field 'reasoning_content'"
+    },
+    "thinking off": {
+     "ok": true,
+     "detail": "HARNESS_THINKING=chat_template_kwargs: reasoning=0 chars, answer='391', finish_reason=stop"
+    },
+    "tool call": {
+     "ok": true,
+     "detail": "get_weather({'city': 'Vienna'}) finish_reason=tool_calls"
+    },
+    "tool call (streaming)": {
+     "ok": true,
+     "detail": "get_weather({'city': 'Vienna'}) finish_reason=tool_calls"
+    },
+    "tool result round trip": {
+     "ok": true,
+     "detail": "answer='The weather in Vienna is sunny and 21.5 degrees Celsius.'"
+    },
+    "context of 12000 tokens": {
+     "ok": true,
+     "detail": "prompt_tokens=12036, answer='4711'"
+    },
+    "speed": {
+     "ok": true,
+     "detail": "25 tokens/s"
+    },
+    "tool call (thinking on)": {
+     "ok": true,
+     "detail": "get_weather({\"city\":\"Vienna\"})"
+    },
+    "context of 28000 tokens": {
+     "ok": true,
+     "detail": "prompt_tokens=28036, answer='4711'"
+    }
+   },
+   "checks_failed": [],
+   "decode_tps": 25.27,
+   "decode_runs": [
+    {
+     "ttft": 0.1897,
+     "tokens": 379,
+     "seconds": 15.148,
+     "decode_tps": 25.27,
+     "prompt_tokens": 36
+    },
+    {
+     "ttft": 0.1951,
+     "tokens": 356,
+     "seconds": 14.251,
+     "decode_tps": 25.26,
+     "prompt_tokens": 35
+    },
+    {
+     "ttft": 0.1962,
+     "tokens": 357,
+     "seconds": 14.278,
+     "decode_tps": 25.28,
+     "prompt_tokens": 34
+    }
+   ],
+   "ttft_ms": 195,
+   "prefill_tps": 536,
+   "parallel_tps": 65.2
+  }
+ ],
+ "source": "manual",
+ "credit": "JonathanN1203",
+ "gpu_label": "Intel Arc B580 (Vulkan)"
+}

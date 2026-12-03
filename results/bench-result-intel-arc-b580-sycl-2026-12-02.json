@@ -1,0 +1,96 @@
+{
+ "kit_version": "1.0.0",
+ "gpu": "Intel Arc B580",
+ "vram_total_mib": 0,
+ "driver": null,
+ "backend": "manual",
+ "llama_cpp": "b12774-171527522",
+ "runs": [
+  {
+   "model": "Qwen3.5-9B",
+   "file": "Qwen3.5-9B-Q4_K_M.gguf",
+   "fits": true,
+   "checks": {
+    "model is listed": {
+     "ok": true,
+     "detail": "1 model(s): m"
+    },
+    "chat": {
+     "ok": true,
+     "detail": "answer='ready' finish_reason=stop"
+    },
+    "streaming with usage": {
+     "ok": true,
+     "detail": "13 text deltas, completion_tokens=14"
+    },
+    "model thinks by default": {
+     "ok": true,
+     "detail": "reasoning arrives as: field 'reasoning_content'"
+    },
+    "thinking off": {
+     "ok": true,
+     "detail": "HARNESS_THINKING=chat_template_kwargs: reasoning=0 chars, answer='391', finish_reason=stop"
+    },
+    "tool call": {
+     "ok": true,
+     "detail": "get_weather({'city': 'Vienna'}) finish_reason=tool_calls"
+    },
+    "tool call (streaming)": {
+     "ok": true,
+     "detail": "get_weather({'city': 'Vienna'}) finish_reason=tool_calls"
+    },
+    "tool result round trip": {
+     "ok": true,
+     "detail": "answer='It is sunny in Vienna, with a temperature of 21.5 degrees Ce'"
+    },
+    "context of 12000 tokens": {
+     "ok": true,
+     "detail": "prompt_tokens=12036, answer='4711'"
+    },
+    "speed": {
+     "ok": true,
+     "detail": "62 tokens/s"
+    },
+    "tool call (thinking on)": {
+     "ok": true,
+     "detail": "get_weather({\"city\":\"Vienna\"})"
+    },
+    "context of 28000 tokens": {
+     "ok": true,
+     "detail": "prompt_tokens=28036, answer='4711'"
+    }
+   },
+   "checks_failed": [],
+   "decode_tps": 64.44,
+   "decode_runs": [
+    {
+     "ttft": 0.0854,
+     "tokens": 381,
+     "seconds": 5.987,
+     "decode_tps": 64.39,
+     "prompt_tokens": 36
+    },
+    {
+     "ttft": 0.088,
+     "tokens": 328,
+     "seconds": 5.157,
+     "decode_tps": 64.51,
+     "prompt_tokens": 35
+    },
+    {
+     "ttft": 0.085,
+     "tokens": 380,
+     "seconds": 5.966,
+     "decode_tps": 64.44,
+     "prompt_tokens": 34
+    }
+   ],
+   "ttft_ms": 85,
+   "prefill_tps": 2462,
+   "parallel_tps": 176.0
+  }
+ ],
+ "source": "manual",
+ "credit": "JonathanN1203",
+ "gpu_label": "Intel Arc B580 (SYCL)"
+}
