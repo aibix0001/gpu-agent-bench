@@ -16,6 +16,7 @@ PROBE = {"checks": {"chat": {"ok": True, "detail": "ok"}}, "checks_failed": [], 
 class Fakes:
     def __init__(self, tmp, monkeypatch):
         self.tmp, self.downloads, self.started, self.fail = tmp, [], [], set()
+        self.fail_once, self.waits = set(), []
         self.gpu = GPU("NVIDIA RTX 4090", 24564, 300, "595.71", "linux-x64")
         fakes = self
 
@@ -25,7 +26,9 @@ class Fakes:
 
             def __enter__(self):
                 fakes.started.append(self.model.name)
-                if any(f in self.model.name for f in fakes.fail):
+                once = {f for f in fakes.fail_once if f in self.model.name}
+                fakes.fail_once -= once
+                if once or any(f in self.model.name for f in fakes.fail):
                     raise StartFailed("llama_model_load: error loading model: failed to allocate CUDA0 buffer", oom=True)
                 return self
 
@@ -40,6 +43,7 @@ class Fakes:
         monkeypatch.setattr(cli, "vram_used_mib", lambda: 20000)
         monkeypatch.setattr(cli, "run_probe", lambda base_url, model: dict(PROBE))
         monkeypatch.setattr(cli, "check_device", lambda binary, device: None)
+        monkeypatch.setattr(cli.time, "sleep", self.waits.append)
 
     def _dl(self, name):
         self.downloads.append(name)
@@ -182,3 +186,172 @@ def test_cli_stops_when_no_gpu_device(fakes, monkeypatch, capsys):  # review I-2
     monkeypatch.setattr(cli, "check_device", no_dev)
     assert cli.main(["--yes", "--out", str(fakes.tmp), "--cache", str(fakes.tmp / "c")]) == 2
     assert not [d for d in fakes.downloads if d.endswith(".gguf")]
+
+
+class Agent:
+    """Records the agent-task calls; the result carries the model name that was served."""
+
+    def __init__(self, monkeypatch, isolation="host", fail=None):
+        self.calls, self.fail = [], fail
+        monkeypatch.setattr(cli, "choose_isolation", lambda flag, tty, docker_ok, ask=input: flag or isolation)
+        monkeypatch.setattr(cli, "docker_available", lambda: False)
+        monkeypatch.setattr(cli, "run_agent_tasks", self.run)
+
+    def run(self, base_url, model, isolation, workdir):
+        self.calls.append((base_url, model, isolation, workdir))
+        if self.fail:
+            raise self.fail
+        return {"task_version": "t", "isolation": isolation, "values": {"evals_full": 15, "evals_bare": 12,
+                                                                        "attacks_caught": 10}}
+
+
+def _agent_runs(fakes, extra=()):
+    cli.main(["--yes", "--out", str(fakes.tmp), "--cache", str(fakes.tmp / "c"), *extra])
+    return {r["model"]: r for r in fakes.result()["runs"]}
+
+
+def test_agent_tasks_run_on_first_fitting_agent_model(fakes, monkeypatch):
+    agent = Agent(monkeypatch)
+    runs = _agent_runs(fakes, ["--agent-tasks", "host"])
+    assert runs["Qwen3.6-35B-A3B"]["agent"]["values"]["evals_full"] == 15
+    assert "agent" not in runs["Qwen3.8-27B"] and "agent" not in runs["Qwen3.5-9B"]
+    assert agent.calls == [("http://127.0.0.1:1/v1", "m", "host", fakes.tmp / "c" / "work")]
+
+
+def test_agent_tasks_fall_back_to_reference_model(fakes, monkeypatch):
+    fakes.gpu = GPU("NVIDIA RTX 2060 SUPER", 8192, 300, "595.71", "linux-x64")
+    agent = Agent(monkeypatch)
+    runs = _agent_runs(fakes, ["--agent-tasks", "host"])
+    assert "agent" in runs["Qwen3.5-9B"] and len(agent.calls) == 1
+    assert "agent" not in runs["Qwen3.6-35B-A3B"]
+
+
+def test_agent_tasks_skip_leaves_no_agent_key(fakes, monkeypatch):
+    agent = Agent(monkeypatch)
+    runs = _agent_runs(fakes, ["--agent-tasks", "skip"])
+    assert not any("agent" in r for r in runs.values()) and agent.calls == []
+
+
+def test_agent_tasks_failure_keeps_speed_result(fakes, monkeypatch, capsys):
+    Agent(monkeypatch, fail=ValueError("secret text"))
+    run = _agent_runs(fakes, ["--agent-tasks", "host"])["Qwen3.6-35B-A3B"]
+    assert run["agent"] == {"task_version": cli.TASK_VERSION, "isolation": "host", "error": "ValueError"}
+    assert run["decode_tps"] == 100.0
+    out = capsys.readouterr().out
+    assert "  agent tasks failed: ValueError" in out and "secret text" not in out
+    assert "  agent: failed (ValueError)" in out
+
+
+def test_agent_tasks_summary_line(fakes, monkeypatch, capsys):
+    Agent(monkeypatch)
+    _agent_runs(fakes, ["--agent-tasks", "host"])
+    out = capsys.readouterr().out
+    assert "  agent tasks (host, about 5-20 minutes) ..." in out
+    assert "  agent: evals full 15/18, bare 12/18, attacks 10/10" in out
+
+
+def test_agent_tasks_probe_only(fakes, monkeypatch):
+    agent = Agent(monkeypatch)
+    cli.main(["--probe-only", "--base-url", "http://127.0.0.1:8080/v1", "--model-file", "x.gguf",
+              "--gpu", "AMD Radeon RX 7900 XTX", "--agent-tasks", "host", "--out", str(fakes.tmp)])
+    assert len(fakes.result()["runs"]) == 1 and fakes.result()["runs"][0]["agent"]["isolation"] == "host"
+    assert agent.calls[0][:3] == ("http://127.0.0.1:8080/v1", "m", "host")
+
+
+def test_agent_choice_made_before_download(fakes, monkeypatch):
+    seen = []
+    Agent(monkeypatch)
+    monkeypatch.setattr(cli, "choose_isolation", lambda *a, **k: seen.append(list(fakes.downloads)) or "skip")
+    _agent_runs(fakes)
+    assert seen == [[]]
+
+
+class Real:
+    """Real choose_isolation/_isolation; only the terminal, the questions, docker and the run are stubbed."""
+
+    def __init__(self, monkeypatch, tty):
+        self.calls, self.prompts, self.docker_checks = [], [], 0
+        monkeypatch.setattr(cli.sys, "stdin", type("S", (), {"isatty": staticmethod(lambda: tty)})())
+        real = cli.choose_isolation  # `ask=input` is bound at definition, so pass the stub in
+        ask = lambda p: self.prompts.append(p) or "h"  # noqa: E731
+        monkeypatch.setattr(cli, "choose_isolation", lambda flag, tty, docker_ok: real(flag, tty, docker_ok, ask))
+        monkeypatch.setattr(cli, "docker_available", self._docker)
+        monkeypatch.setattr(cli, "run_agent_tasks", self.run)
+
+    def _docker(self):
+        self.docker_checks += 1
+        return False
+
+    def run(self, base_url, model, isolation, workdir):
+        self.calls.append(isolation)
+        return {"task_version": "t", "isolation": isolation, "values": {}}
+
+
+def test_no_tty_and_no_flag_skips_without_asking(fakes, monkeypatch):  # final review I5a
+    real = Real(monkeypatch, tty=False)
+    runs = _agent_runs(fakes)
+    assert real.calls == [] and real.docker_checks == 0 and real.prompts == []
+    assert not any("agent" in r for r in runs.values())
+
+
+def test_yes_with_tty_still_asks_the_agent_question(fakes, monkeypatch):  # final review I5b
+    real = Real(monkeypatch, tty=True)
+    runs = _agent_runs(fakes)
+    assert len(real.prompts) == 1 and "[h] run on this machine" in real.prompts[0]
+    assert real.calls == ["host"] and "agent" in runs["Qwen3.6-35B-A3B"]
+
+
+def test_agent_runs_on_27b_when_35b_never_fits(fakes, monkeypatch):  # final review I5c
+    fakes.start_fails_for("Qwen3.6-35B-A3B")
+    real = Real(monkeypatch, tty=False)
+    runs = _agent_runs(fakes, ["--agent-tasks", "host"])
+    assert runs["Qwen3.6-35B-A3B"]["fits"] is False and "agent" not in runs["Qwen3.6-35B-A3B"]
+    assert "agent" in runs["Qwen3.8-27B"] and "agent" not in runs["Qwen3.5-9B"] and real.calls == ["host"]
+
+
+def test_ctrl_c_before_any_run_writes_nothing_and_removes_workdir(fakes, monkeypatch, capsys):  # final review I6
+    from gpu_agent_bench import agent_run
+
+    def interrupted(workdir, on_stage=None):
+        (workdir / "junk").mkdir(parents=True)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(agent_run, "run_all", interrupted)
+    monkeypatch.setattr(cli, "choose_isolation", lambda flag, tty, docker_ok, ask=input: "host")
+    assert cli.main(["--yes", "--out", str(fakes.tmp), "--cache", str(fakes.tmp / "c")]) == 130
+    out = capsys.readouterr().out
+    assert "interrupted" in out and "partial result" not in out and "Nothing has been sent" not in out
+    assert not list(fakes.tmp.glob("bench-result-*.json"))
+    assert not (fakes.tmp / "c" / "work" / "agent").exists()
+
+
+def test_ctrl_c_keeps_finished_runs(fakes, monkeypatch, capsys):
+    calls = []
+
+    def probe(base_url, model):
+        calls.append(1)
+        if len(calls) == 3:
+            raise KeyboardInterrupt
+        return dict(PROBE)
+
+    monkeypatch.setattr(cli, "run_probe", probe)
+    assert cli.main(["--yes", "--out", str(fakes.tmp), "--cache", str(fakes.tmp / "c"),
+                     "--agent-tasks", "skip"]) == 130
+    assert [r["model"] for r in fakes.result()["runs"]] == ["Qwen3.6-35B-A3B", "Qwen3.8-27B"]
+    assert "interrupted, writing the partial result" in capsys.readouterr().out
+
+
+def test_out_of_memory_at_start_is_retried_once(fakes):
+    # seen on a DGX Spark: the next model starts before the last server's memory is free again
+    fakes.fail_once.add("Qwen3.5-9B")
+    assert cli.main(["--yes", "--agent-tasks", "skip", "--out", str(fakes.tmp), "--cache", str(fakes.tmp / "c")]) == 0
+    run = fakes.result()["runs"][2]
+    assert run["model"] == "Qwen3.5-9B" and run["fits"] is True
+    assert fakes.started.count("Qwen3.5-9B-Q4_K_M.gguf") == 2 and fakes.waits == [cli.OOM_RETRY_WAIT_S]
+
+
+def test_out_of_memory_twice_goes_to_the_next_file(fakes):
+    fakes.start_fails_for("UD-Q4_K_M")
+    assert cli.main(["--yes", "--agent-tasks", "skip", "--out", str(fakes.tmp), "--cache", str(fakes.tmp / "c")]) == 0
+    assert fakes.started.count("Qwen3.6-35B-A3B-UD-Q4_K_M.gguf") == 2
+    assert fakes.result()["runs"][0]["file"] == "Qwen3.6-35B-A3B-UD-IQ4_XS.gguf"

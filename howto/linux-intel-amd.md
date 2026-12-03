@@ -39,8 +39,14 @@ experts to the CPU (`--n-cpu-moe`, `-ot`, a lower `-ngl`): those runs are not co
 
 ```bash
 uv run bench --probe-only --base-url http://127.0.0.1:8080/v1 \
-  --model-file Qwen3.6-35B-A3B-UD-Q4_K_M.gguf --gpu "AMD Radeon RX 7900 XTX"
+  --model-file Qwen3.6-35B-A3B-UD-Q4_K_M.gguf --gpu "AMD Radeon RX 7900 XTX" \
+  --agent-tasks host
 ```
+
+`--agent-tasks host` also runs the ten agent tasks against the server you point at, and
+`--agent-tasks container` runs them in Docker (Linux only). Giving the flag means you accept the
+risks: the model's shell commands run as you in `host` mode. Read "Agent tasks" and "Safety" in the
+README first. Without the flag the kit asks, and without a terminal it skips them.
 
 Repeat steps 3 and 4 for each model that fits, then send the result files as described in the
 README. Please mention the backend (ROCm, Vulkan or SYCL) in the notes.

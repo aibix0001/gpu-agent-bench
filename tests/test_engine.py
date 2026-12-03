@@ -150,3 +150,13 @@ def test_killed_kit_takes_server_down(fake_server, tmp_path):  # review I-7: par
             break
         time.sleep(0.1)
     assert not alive(child)
+
+
+def test_out_of_memory_reason_is_the_memory_line(tmp_path):
+    # llama.cpp prints a stack trace after the error; the reason must not be a stack frame
+    from gpu_agent_bench.engine import _last_line
+    log = tmp_path / "s.log"
+    log.write_text("ggml-cuda.cu:119: CUDA error\n0.00.099 E CUDA error: out of memory\n"
+                   "#3  0x0000 in ggml_cuda_error(char const*) () from libggml-cuda.so\n")
+    assert _last_line(log, oom=True) == "0.00.099 E CUDA error: out of memory"
+    assert "ggml_cuda_error" in _last_line(log)

@@ -1,4 +1,4 @@
-"""The agent checks and the speed measurement (copied from harness/probe.py and scripts/bench/probe.py, #39/#40)."""
+"""The agent checks and the speed measurement (copied from harness/probe.py and scripts/bench/probe.py)."""
 
 import concurrent.futures as cf
 import json
@@ -147,7 +147,7 @@ def report(results: list[Check]) -> None:
         print("All checks passed: this endpoint is fit for every notebook in the repo.")
 
 
-# --- speed measurement, as in scripts/bench/probe.py of the harness repo (#39/#40) ---
+# --- speed measurement, as in scripts/bench/probe.py of the harness repo ---
 
 PROMPTS = [
     "Write about 250 words on how a lighthouse keeper spends a winter night. Plain prose, no title.",
